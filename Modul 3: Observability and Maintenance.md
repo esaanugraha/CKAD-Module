@@ -162,6 +162,5 @@ cd kubernetes-troubleshoot
 kubectl apply -f pod/
 kubectl get pod | grep broken
 
-kubectl apply -f service/
 ```
 
