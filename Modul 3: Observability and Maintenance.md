@@ -6,7 +6,7 @@ kubectl api-versions
 kubectl api-resources | head -15
 kubectl api-resources --api-group=apps
 kubectl explain deployment | head -5
-## 1: Kubectl-convert
+
 ```
 ## Kubectl-Convert
 
