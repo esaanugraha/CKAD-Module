@@ -152,6 +152,11 @@ kubectl delete netpol deny-from-other-namespaces
 
 # GatewayAPI
 ```bash
+# Install Gateway CRD
+kubectl apply -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.3.0/standard-install.yaml
+```
+
+```bash
 # Install Gateway controller implementation
 cat <<EOF >/tmp/nginx-gateway.yaml
 nginx:
