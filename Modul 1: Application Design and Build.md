@@ -128,7 +128,7 @@ kubectl edit rs <nama replicaset>
 #update replicas by kubectl
 kubectl scale rs/kubeapp-rs --replicas=<new-replicas>
 ```
-#Deployment
+# Deployment
 ```bash
 cat <<EOF> kubeapp.yaml
 apiVersion: apps/v1
@@ -158,7 +158,7 @@ kubectl get replicaset
 kubectl get pods
 kubectl get pods --show-labels
 ```
-#daemonset
+# daemonset
 ```bash
 cat <<EOF> daemonset-agent.yaml
 apiVersion: apps/v1
@@ -189,7 +189,7 @@ kubectl get ds
 kubectl get pod -n kube-system
 ```
 
-#Job
+# Job
 ```bash
 cat <<EOF> job-pi.yaml
 apiVersion: batch/v1
@@ -217,7 +217,7 @@ kubectl get pod
 Kubectl logs <name-pod-jobs>
 ```
 
-#CronJobs
+# CronJobs
 ```bash
 cat <<EOF> cronjob-hello.yaml
 apiVersion: batch/v1
@@ -249,5 +249,169 @@ kubectl apply -f cronjob-hello.yaml
 kubectl get cronjob
 kubectl get job
 kubectl get pod
+```
+# Storage
+
+```bash
+# install NFS Client di master dan worker
+ssh <master/worker>
+sudo apt-get install nfs-common -y
+
+# create PV
+cat <<EOF> pv-nfs.yaml
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: filenfs
+spec:
+  storageClassName: ""
+  capacity:
+    storage: 1Gi
+  accessModes:
+   - ReadWriteMany
+  nfs:
+    # change this
+    server: 157.20.254.9
+    path: /mnt/nfs_share
+EOF
+
+kubectl apply -f pv-nfs.yaml
+
+kubectl get pv
+kubectl describe pv filenfs
+
+# create PVC
+cat <<EOF> pvc-nfs.yaml
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: nfs-claim
+spec:
+  storageClassName: ""
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 1Gi
+EOF
+
+kubectl apply -f pvc-nfs.yaml
+kubectl get pvc
+kubectl describe pvc nfs-claim
+
+# Pod with volume
+cat <<EOF> pod-nginx-pvc.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pvc
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+    volumeMounts:
+    - name: nfs
+      mountPath: /usr/share/nginx/html
+  volumes:
+  - name: nfs
+    persistentVolumeClaim:
+      claimName: nfs-claim
+EOF
+
+kubectl apply -f pod-nginx-pvc.yaml
+kubectl get pods nginx-pvc
+kubectl describe pods nginx-pvc
+
+# test buat file
+kubectl exec -it nginx-pvc -- bash
+cd /usr/share/nginx/html/
+touch <NAMA>.txt
+```
+
+## Dynamic provisioning
+
+#install Helm
+```bash
+sudo apt-get install curl gpg apt-transport-https --yes
+curl -fsSL https://packages.buildkite.com/helm-linux/helm-debian/gpgkey | gpg --dearmor | sudo tee /usr/share/keyrings/helm.gpg > /dev/null
+echo "deb [signed-by=/usr/share/keyrings/helm.gpg] https://packages.buildkite.com/helm-linux/helm-debian/any/ any main" | sudo tee /etc/apt/sources.list.d/helm-stable-debian.list
+
+sudo apt-get update
+sudo apt-get install helm
+```
+
+#setup nfs provisioner
+```bash
+helm repo add nfs-subdir-external-provisioner https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner
+
+helm install nfs-subdir-external-provisioner nfs-subdir-external-provisioner/nfs-subdir-external-provisioner --set nfs.server=157.20.254.9 --set nfs.path=/mnt/nfs_share --set storageClass.create=false --set storageClass.provisionerName=esa/nfs
+
+#pastikan running
+
+kubectl get pods -l app=nfs-subdir-external-provisioner
+kubectl logs -l app=nfs-subdir-external-provisioner
+
+cat <<EOF> sc-kn.yaml
+allowVolumeExpansion: true
+apiVersion: storage.k8s.io/v1
+kind: StorageClass
+metadata:
+  labels:
+    app: nfs-subdir-external-provisioner
+  name: nfs-training
+parameters:
+  archiveOnDelete: "true"
+provisioner: esa/nfs
+reclaimPolicy: Delete
+volumeBindingMode: Immediate
+EOF
+
+kubectl apply -f sc-kn.yaml
+kubectl get sc
+
+# create pvc
+cat <<EOF> pvc-dynamic.yaml
+kind: PersistentVolumeClaim
+apiVersion: v1
+metadata:
+  name: nfs-dynamic
+spec:
+  storageClassName: nfs-training
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 1Gi
+EOF
+
+kubectl apply -f pvc-dynamic.yaml
+
+kubectl get pvc
+kubectl get pv
+
+#createpod dengan pvc-dynamic
+
+cat <<EOF> pod-nginx-pvc-dynamic.yaml
+apiVersion: v1
+kind: Pod
+metadata:
+  name: nginx-pvc-dynamic
+spec:
+  containers:
+  - name: nginx
+    image: nginx
+    volumeMounts:
+    - name: nfs
+      mountPath: /usr/share/nginx/html
+  volumes:
+  - name: nfs
+    persistentVolumeClaim:
+      claimName: nfs-dynamic
+EOF
+
+kubectl apply -f pod-nginx-pvc-dynamic.yaml
+kubectl exec -it nginx-pvc-dynamic -- bash
+cd /usr/share/nginx/html
+touch <nama>.txt
 ```
 
