@@ -1,0 +1,159 @@
+# Modul 1: Application Deployment
+
+## 1: Deployment rolling update
+
+```bash
+kubectl rollout status deployment kubeapp
+kubectl annotate deployment kubeapp kubernetes.io/change-cause="versi.1.0.0"
+kubectl set image deployment <NAMA DEPLOYMENT> <NAMA CONTAINER>=<IMAGE BARU>
+
+# update version 1.0.0 ---> 1.1.0
+
+kubectl set image deployment kubeapp kubeapp=kubenesia/kubeapp:1.1.0
+kubectl rollout status deployment kubeapp
+kubectl rollout history deployment kubeapp
+kubectl annotate deployment kubeapp kubernetes.io/change-cause="versi.1.1.0"
+
+# update version 1.1.0 ---> 1.2.0
+
+kubectl set image deployment kubeapp kubeapp=kubenesia/kubeapp:1.2.0
+kubectl rollout status deployment kubeapp
+kubectl rollout history deployment kubeapp
+kubectl annotate deployment kubeapp kubernetes.io/change-cause="versi.1.2.0"
+
+```
+
+## 2. Deployment rollback
+
+```bash
+#akan melakukan rollback ke satu versi di sebelumnya
+kubectl rollout undo deployment kubeapp
+#
+kubectl rollout undo deployment kubeapp --to-revision=<REVISION NUMBER>
+```
+
+## 3. Blue Green Strategy
+```bash
+# ---------- Versi LAMA ----------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-blue
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: demo
+      version: blue
+  template:
+    metadata:
+      labels:
+        app: demo
+        version: blue
+    spec:
+      containers:
+        - name: app
+          image: nginx:1.25
+          ports:
+            - containerPort: 80
+---
+
+# ---------- Versi BARU ----------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-green
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: demo
+      version: green
+  template:
+    metadata:
+      labels:
+        app: demo
+        version: green
+    spec:
+      containers:
+        - name: app
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+---
+
+# ---------- Service: INI SAKLARNYA ----------
+apiVersion: v1
+kind: Service
+metadata:
+  name: app
+spec:
+  selector:
+    app: demo
+    version: blue      # ganti ke "green" untuk memindahkan seluruh trafik
+  ports:
+    - port: 80
+      targetPort: 80
+---
+```
+## 4. Canary
+```bash
+# ---------- Versi stabil ----------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-stable
+spec:
+  replicas: 9
+  selector:
+    matchLabels:
+      app: demo
+      track: stable
+  template:
+    metadata:
+      labels:
+        app: demo
+        track: stable
+    spec:
+      containers:
+        - name: app
+          image: nginx:1.25
+          ports:
+            - containerPort: 80
+---
+# ---------- Versi canary ----------
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-canary
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: demo
+      track: canary
+  template:
+    metadata:
+      labels:
+        app: demo
+        track: canary
+    spec:
+      containers:
+        - name: app
+          image: nginx:1.27
+          ports:
+            - containerPort: 80
+---
+# ---------- Service memilih KEDUA versi ----------
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-canary-svc
+spec:
+  selector:
+    app: demo          # hanya "app", tanpa "track" -> kedua Deployment masuk
+  ports:
+    - port: 80
+      targetPort: 80
+---
+```
