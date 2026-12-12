@@ -128,32 +128,7 @@ kubectl apply -f pod-startup.yaml
 kubectl get pods
 kubectl describe pod pod-startup-probes
 ```
-## Matrics Server Monitoring Addons
-```bash
-# Install metrics server
 
-kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
-
-kubectl get pods -n kube-system
-kubectl edit deployment -n kube-system metrics-server
-
-
-
-#dibagian argument tambahkan
-- --kubelet-insecure-tls
-
-
-
-# cara verifikasi metrics-server sudah berjalan dg baik atau tidak
-
-kubectl get pods -n kube-system
-
-#pastikan status nya running dan ready (1/1)
-
-# cek utilisasi CPU / Memory
-kubectl top pods
-kubectl top nodes
-```
 ## Troubleshoot
 
 ```bash
