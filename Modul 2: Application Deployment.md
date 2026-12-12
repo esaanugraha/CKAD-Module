@@ -184,4 +184,27 @@ helm rollback nginx 1 -n nginx
 helm uninstall nginx -n nginx
 ```
 ## 6. Kustomize
+```bash
+git clone https://github.com/esaanugraha/Kustomize.git
+cd Kustomize
+
+# Validasi Kustomize (Dry Run)
+kubectl kustomize overlays/dev
+kubectl kustomize overlays/staging
+kubectl kustomize overlays/prod
+kubectl apply -k overlays/dev --dry-run=server
+
+# Deploy ke Kubernetes
+kubectl apply -k overlays/dev
+kubectl apply -k overlays/staging
+kubectl apply -k overlays/prod
+
+# verifikasi
+kubectl get namespaces
+kubectl get deployments -n <value-namespace>
+kubectl get pods -n <value-namespace>
+kubectl get svc -n <value-namespace>
+
+kubectl get pods -n nginx-prod -o wide
+```
 
