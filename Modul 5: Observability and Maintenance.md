@@ -54,7 +54,7 @@ metadata:
 spec:
   containers:
   - name: liveness
-    image: registry.k8s.io/busybox
+    image: registry.k8s.io/busybox:1.27.2
     args:
     - /bin/sh
     - -c
@@ -84,7 +84,7 @@ metadata:
 spec:
   containers:
   - name: readiness
-    image: registry.k8s.io/busybox
+    image: registry.k8s.io/busybox:1.27.2
     args:
     - /bin/sh
     - -c
@@ -114,7 +114,7 @@ metadata:
 spec:
   containers:
   - name: startup
-    image: registry.k8s.io/busybox
+    image: registry.k8s.io/busybox:1.27.2
     args:
     - /bin/sh
     - -c
