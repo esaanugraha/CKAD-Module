@@ -188,6 +188,10 @@ helm uninstall nginx -n nginx
 ```bash
 git clone https://github.com/esaanugraha/Kustomize.git
 cd Kustomize
+kubectl create ns nginx-dev
+kubectl create ns nginx-staging
+kubectl create ns nginx-prod
+
 
 # Validasi Kustomize (Dry Run)
 kubectl kustomize overlays/dev
