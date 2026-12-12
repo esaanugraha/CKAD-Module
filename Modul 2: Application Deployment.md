@@ -9,14 +9,14 @@ kubectl set image deployment <NAMA DEPLOYMENT> <NAMA CONTAINER>=<IMAGE BARU>
 
 # update version 1.0.0 ---> 1.1.0
 
-kubectl set image deployment kubeapp kubeapp=kubenesia/kubeapp:1.1.0
+kubectl set image deployment kubeapp kubeapp=esanugraha/kubeapp:1.1.0
 kubectl rollout status deployment kubeapp
 kubectl rollout history deployment kubeapp
 kubectl annotate deployment kubeapp kubernetes.io/change-cause="versi.1.1.0"
 
 # update version 1.1.0 ---> 1.2.0
 
-kubectl set image deployment kubeapp kubeapp=kubenesia/kubeapp:1.2.0
+kubectl set image deployment kubeapp kubeapp=esanugraha/kubeapp:1.2.0
 kubectl rollout status deployment kubeapp
 kubectl rollout history deployment kubeapp
 kubectl annotate deployment kubeapp kubernetes.io/change-cause="versi.1.2.0"
