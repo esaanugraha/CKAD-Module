@@ -1,4 +1,4 @@
-# Modul 1: Application Deployment
+# Modul 2: Application Deployment
 
 ## 1: Deployment rolling update
 
