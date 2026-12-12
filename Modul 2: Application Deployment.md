@@ -157,3 +157,31 @@ spec:
       targetPort: 80
 ---
 ```
+## 5. Helm Package Manager
+```bash
+helm repo add bitnami https://charts.bitnami.com/bitnami
+helm repo update
+helm search repo bitnami/nginx
+helm repo --help
+
+helm install nginx bitnami/nginx \
+  --namespace nginx \
+  --set replicaCount=2 \
+  --set service.type=NodePort
+
+helm list -n nginx
+kubectl get deployment -n nginx
+kubectl get pods -n nginx -o wide
+kubectl get svc -n nginx
+
+helm upgrade nginx bitnami/nginx \
+  --namespace nginx \
+  --set replicaCount=3 \
+  --set service.type=NodePort
+
+helm history nginx -n nginx
+helm rollback nginx 1 -n nginx
+helm uninstall nginx -n nginx
+```
+## 6. Kustomize
+
