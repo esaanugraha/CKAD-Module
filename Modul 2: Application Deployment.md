@@ -34,6 +34,7 @@ kubectl rollout undo deployment kubeapp --to-revision=<REVISION NUMBER>
 
 ## 3. Blue Green Strategy
 ```bash
+cat <<EOF> blue-green.yaml
 # ---------- Versi LAMA ----------
 apiVersion: apps/v1
 kind: Deployment
@@ -94,10 +95,11 @@ spec:
   ports:
     - port: 80
       targetPort: 80
----
+EOF
 ```
 ## 4. Canary
 ```bash
+cat <<EOF> canary.yaml
 # ---------- Versi stabil ----------
 apiVersion: apps/v1
 kind: Deployment
@@ -155,7 +157,7 @@ spec:
   ports:
     - port: 80
       targetPort: 80
----
+EOF
 ```
 ## 5. Helm Package Manager
 ```bash
