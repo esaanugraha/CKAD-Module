@@ -159,6 +159,7 @@ spec:
 ```
 ## 5. Helm Package Manager
 ```bash
+kubectl create ns nginx
 helm repo add bitnami https://charts.bitnami.com/bitnami
 helm repo update
 helm search repo bitnami/nginx
