@@ -50,7 +50,6 @@ EOF
 
 kubectl apply -f myapp-crd.yaml
 kubectl get myapp
-kubectl get myapp nginx-demo -o yaml
 ```
 
 ## RBAC
