@@ -214,7 +214,7 @@ kubectl apply -f job-pi.yaml
 kubectl get job
 kubectl describe job job-pi
 kubectl get pod
-Kubectl logs <name-pod-jobs>
+kubectl logs <name-pod-jobs>
 ```
 
 # CronJobs
