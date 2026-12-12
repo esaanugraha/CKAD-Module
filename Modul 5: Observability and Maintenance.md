@@ -11,6 +11,13 @@ kubectl explain deployment | head -5
 ## Kubectl-Convert
 
 ```bash
+kubectl convert --help
+## Install Kubectl-convert (Optional)
+cd /tmp
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl-convert"
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl-convert.sha256"
+install -o root -g root -m 0755 kubectl-convert /usr/local/bin/kubectl-convert
+
 cat <<EOF> deployment-old.yaml
 apiVersion: extensions/v1beta1
 kind: Deployment
@@ -28,7 +35,11 @@ spec:
           image: nginx:1.27
 EOF
 kubectl apply -f deployment-old.yaml
-kubectl-convert -f deployment-old.yaml --output-version apps/v1 > deployment-new.yaml
+kubectl convert -f deployment-old.yaml \
+  --output-version apps/v1 \
+  -o yaml > deployment-new.yaml
+cat deployment-new.yaml
+kubectl apply --dry-run=client -f deployment-new.yaml
 ```
 
 ## Liveness
