@@ -113,7 +113,7 @@ spec:
     spec:
       containers:
       - name: kubeapp
-        image: kubenesia/kubeapp:1.0.0
+        image: esanugraha/kubeapp:1.0.0
 EOF
 
 
@@ -149,7 +149,7 @@ spec:
     spec:
       containers:
       - name: kubeapp
-        image: kubenesia/kubeapp:1.0.0
+        image: esanugraha/kubeapp:1.0.0
 EOF
 
 kubectl apply -f kubeapp.yaml
