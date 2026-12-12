@@ -206,7 +206,32 @@ kubectl apply -f demo-limits.yaml
 kubectl get resourcequota -n demo
 
 ```
+## Matrics Server Monitoring Addons
+```bash
+# Install metrics server
 
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+
+kubectl get pods -n kube-system
+kubectl edit deployment -n kube-system metrics-server
+
+
+
+#dibagian argument tambahkan
+- --kubelet-insecure-tls
+
+
+
+# cara verifikasi metrics-server sudah berjalan dg baik atau tidak
+
+kubectl get pods -n kube-system
+
+#pastikan status nya running dan ready (1/1)
+
+# cek utilisasi CPU / Memory
+kubectl top pods
+kubectl top nodes
+```
 ## HPA
 ```bash
 kubectl autoscale deployment kubeapp --min=3 --max=10 --cpu=70%
