@@ -267,7 +267,7 @@ spec:
    - ReadWriteMany
   nfs:
     # change this
-    server: 157.20.254.9
+    server: 172.23.6.21
     path: /mnt/nfs_share
 EOF
 
@@ -340,7 +340,7 @@ sudo apt-get install helm
 ```bash
 helm repo add nfs-subdir-external-provisioner https://kubernetes-sigs.github.io/nfs-subdir-external-provisioner
 
-helm install nfs-subdir-external-provisioner nfs-subdir-external-provisioner/nfs-subdir-external-provisioner --set nfs.server=157.20.254.9 --set nfs.path=/mnt/nfs_share --set storageClass.create=false --set storageClass.provisionerName=esa/nfs
+helm install nfs-subdir-external-provisioner nfs-subdir-external-provisioner/nfs-subdir-external-provisioner --set nfs.server=172.23.6.21 --set nfs.path=/mnt/nfs_share --set storageClass.create=false --set storageClass.provisionerName=esa/nfs
 
 #pastikan running
 
