@@ -175,10 +175,6 @@ spec:
       labels:
         app: node-agent
     spec:
-      tolerations:                 # supaya tetap jalan di node control-plane
-        - key: node-role.kubernetes.io/control-plane
-          operator: Exists
-          effect: NoSchedule
       containers:
         - name: agent
           image: busybox:1.36
