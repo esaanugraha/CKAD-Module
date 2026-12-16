@@ -110,7 +110,7 @@ kind: Deployment
 metadata:
   name: app-stable
 spec:
-  replicas: 9
+  replicas: 2
   selector:
     matchLabels:
       app: demo
@@ -118,7 +118,7 @@ spec:
   template:
     metadata:
       labels:
-        app: demo
+        app: demo2
         track: stable
     spec:
       containers:
@@ -136,7 +136,7 @@ spec:
   replicas: 1
   selector:
     matchLabels:
-      app: demo
+      app: demo2
       track: canary
   template:
     metadata:
@@ -157,7 +157,7 @@ metadata:
   name: app-canary-svc
 spec:
   selector:
-    app: demo          # hanya "app", tanpa "track" -> kedua Deployment masuk
+    app: demo2          # hanya "app", tanpa "track" -> kedua Deployment masuk
   ports:
     - port: 80
       targetPort: 80
