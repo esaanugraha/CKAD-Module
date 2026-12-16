@@ -162,6 +162,11 @@ spec:
     - port: 80
       targetPort: 80
 EOF
+kubectl apply -f canary.yaml
+kubectl get pod -l track=stable -owide
+kubectl get pod -l track=canary -owide
+kubectl get svc
+kubectl get ep
 ```
 ## 5. Helm Package Manager
 ```bash
