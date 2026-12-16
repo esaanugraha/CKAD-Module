@@ -135,15 +135,13 @@ kubectl get ns
 kubectl run test2 -it -n dev --rm --image=kubenesia/kubebox -- sh
 
 
-wget -qO- --timeout=2 kubeapp.default
-wget: download timed out
+curl kubeapp.default
 
 # dari namespace yang sama (ns default)
 kubectl run test -it --rm --image=kubenesia/kubebox -- sh
 kubectl exec -it test -- sh
 	
-# wget -qO- --timeout=2 kubeapp
-	Hello World!
+cutl kubeap.default
 
 # delete networkPolicy (netpol)
 
