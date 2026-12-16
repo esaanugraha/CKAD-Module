@@ -96,6 +96,10 @@ spec:
     - port: 80
       targetPort: 80
 EOF
+kubectl apply -f blue-green.yaml
+kubectl get svc
+kubectl get ep
+kubectl get pod
 ```
 ## 4. Canary
 ```bash
