@@ -193,7 +193,12 @@ helm upgrade nginx bitnami/nginx \
 
 helm history nginx -n nginx
 helm rollback nginx 1 -n nginx
+kubectl get svc -n nginx
+minikube service nginx -n nginx  --url 0.0.0.0.0
+curl <ip tunnel minikube>
 helm uninstall nginx -n nginx
+
+
 ```
 ## 6. Kustomize
 ```bash
