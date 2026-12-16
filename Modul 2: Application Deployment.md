@@ -113,7 +113,7 @@ spec:
   replicas: 2
   selector:
     matchLabels:
-      app: demo
+      app: demo2
       track: stable
   template:
     metadata:
@@ -141,7 +141,7 @@ spec:
   template:
     metadata:
       labels:
-        app: demo
+        app: demo2
         track: canary
     spec:
       containers:
