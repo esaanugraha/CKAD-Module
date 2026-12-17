@@ -262,7 +262,6 @@ data:
   index.html: |
     <h1> ini web kita belajar </h1>
     <h2> CKA </h2>
-  index2.html: 
 EOF
 
 kubectl apply -f configmap-nginx.yaml
