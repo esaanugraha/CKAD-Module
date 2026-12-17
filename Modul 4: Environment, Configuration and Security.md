@@ -88,7 +88,9 @@ kubectl -n kubernetes-dashboard create token admin-user
 
 
 kubectl get svc -n kubernetes-dashboard
-kubectl edit svc kubernetes-dashboard -n kubernetes-dashboard
+kubectl port-forward --address 0.0.0.0 svc/kubernetes-dashboard -n kubernetes-dashboard 8080:443
+
+akses browser https://ip server:8080
 ```
 
 ## QOS
