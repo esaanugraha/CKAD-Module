@@ -198,8 +198,7 @@ kubectl autoscale deployment kubeapp --min=3 --max=10 --cpu=70%
 kubectl get hpa
 kubectl edit deployment kubeapp
 requests:
-        memory: "128Mi"
-        cpu: "250m"
+        cpu: "100m"
 
 # simulasi 100000 user mengakses deployment Kubeapp secara bersamaan
 
